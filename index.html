@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>X3 AL-QUDDUS — Beranda</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero .shape { position:absolute; }
+    .hero .shape-1 { width:400px;height:400px; top:-80px; left:-80px; }
+    .hero .shape-2 { width:300px;height:300px; bottom:-60px; right:-40px; }
+    .hero .shape-3 { width:200px;height:200px; top:40%; right:10%; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--grad1);
+      color: #fff; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 8px 20px; border-radius: 50px;
+      margin-bottom: 28px;
+      opacity: 0; animation: popIn 0.6s 0.2s forwards;
+      box-shadow: 0 4px 20px rgba(255,110,180,0.4);
+    }
+    .hero-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(60px, 15vw, 150px);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      opacity: 0; animation: popIn 0.8s 0.4s forwards;
+      position: relative;
+    }
+    .hero-title .line1 {
+      display: block;
+      background: var(--grad1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-title .line2 {
+      display: block;
+      background: var(--grad2);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      font-size: 0.55em; letter-spacing: 6px;
+    }
+
+    .hero-sub {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(18px,3vw,26px);
+      color: var(--text2); margin-top: 20px;
+      opacity: 0; animation: popIn 0.8s 0.6s forwards;
+    }
+
+    /* Floating emoji decorations */
+    .emoji-float {
+      position: absolute; font-size: 36px;
+      pointer-events: none; user-select: none;
+      opacity: 0.7;
+    }
+    .ef1 { top:15%; left:8%;  animation: float1 5s ease-in-out infinite; }
+    .ef2 { top:25%; right:7%; animation: float2 6s ease-in-out infinite; }
+    .ef3 { bottom:25%; left:12%; animation: float3 7s ease-in-out infinite; }
+    .ef4 { bottom:20%; right:10%; animation: float1 8s ease-in-out infinite reverse; }
+    .ef5 { top:60%; left:5%; animation: float2 5.5s ease-in-out infinite; }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      justify-content: center; margin-top: 48px;
+      opacity: 0; animation: popIn 0.8s 0.8s forwards;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 12px 24px;
+      display: flex; align-items: center; gap: 10px;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+    .stat-pill:hover { transform: scale(1.05); border-color: var(--pink); }
+    .stat-icon { font-size: 22px; }
+    .stat-info .num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 22px; line-height: 1;
+    }
+    .stat-info .lbl { font-size: 11px; color: var(--text2); font-weight: 600; letter-spacing: 0.1em; }
+
+    /* Hero CTA */
+    .hero-cta {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      justify-content: center; margin-top: 36px;
+      opacity: 0; animation: popIn 0.8s 1s forwards;
+    }
+
+    /* Countdown strip */
+    .countdown-strip {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      position: relative; z-index:1;
+    }
+    .countdown-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--text2);
+      margin-bottom: 16px;
+    }
+    #countdown {
+      display: inline-flex; gap: 12px; align-items: center;
+    }
+    .cd-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 20px;
+      min-width: 70px; text-align: center;
+    }
+    .cd-num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 36px; line-height: 1;
+      background: var(--grad1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .cd-lbl { font-size: 10px; color: var(--text2); font-weight: 700; letter-spacing: 0.15em; }
+    .cd-sep { font-size: 28px; color: var(--pink); font-family: 'Fredoka One', cursive; }
+
+    /* Quick feature grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none; color: var(--text);
+      display: block;
+      position: relative; overflow: hidden;
+      transition: all 0.35s cubic-bezier(.23,1,.32,1);
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-8px) rotate(1deg); box-shadow: var(--shadow-hover); }
+    .feature-card:hover::before { opacity: 1; }
+    .fc-pink::before   { background: linear-gradient(135deg,rgba(255,110,180,0.12),transparent); }
+    .fc-sky::before    { background: linear-gradient(135deg,rgba(94,200,255,0.12),transparent); }
+    .fc-mint::before   { background: linear-gradient(135deg,rgba(94,255,160,0.12),transparent); }
+    .fc-yellow::before { background: linear-gradient(135deg,rgba(255,224,102,0.12),transparent); }
+    .fc-orange::before { background: linear-gradient(135deg,rgba(255,171,94,0.12),transparent); }
+    .fc-lav::before    { background: linear-gradient(135deg,rgba(199,125,255,0.12),transparent); }
+    .feature-emoji { font-size: 40px; margin-bottom: 12px; display: block; }
+    .feature-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 18px; margin-bottom: 6px;
+    }
+    .fc-pink .feature-name   { color: var(--pink); }
+    .fc-sky .feature-name    { color: var(--sky); }
+    .fc-mint .feature-name   { color: var(--mint); }
+    .fc-yellow .feature-name { color: var(--yellow); }
+    .fc-orange .feature-name { color: var(--orange); }
+    .fc-lav .feature-name    { color: var(--lavender); }
+    .feature-desc { font-size: 12px; color: var(--text2); }
+
+    /* Quote strip */
+    .quote-strip {
+      background: linear-gradient(135deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      margin: 0 24px;
+    }
+    .quote-mark {
+      font-family: 'Fredoka One', cursive;
+      font-size: 100px; line-height: 0.6;
+      color: var(--pink); opacity: 0.15;
+      position: absolute; top: 20px; left: 20px;
+    }
+    .quote-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(22px, 4vw, 36px);
+      line-height: 1.5;
+      color: var(--text);
+      position: relative; z-index:1;
+    }
+    .quote-author {
+      font-size: 13px; color: var(--text2);
+      margin-top: 16px; font-weight: 600;
+    }
+
+    @keyframes popIn {
+      from { opacity:0; transform:scale(0.9) translateY(20px); }
+      to   { opacity:1; transform:scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">X3 AL-QUDDUS</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">🏠 Beranda</a></li>
+    <li><a href="pages/gallery.html">📸 Galeri</a></li>
+    <li><a href="pages/struktur.html">👥 Struktur</a></li>
+    <li><a href="pages/agenda.html">📅 Agenda</a></li>
+    <li><a href="pages/prestasi.html">🏆 Prestasi</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">☀️</button>
+    <div class="burger" id="burger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero">
+    <div class="shape shape-pink shape-1 float1"></div>
+    <div class="shape shape-sky shape-2 float2"></div>
+    <div class="shape shape-mint shape-3 float3"></div>
+
+    <span class="emoji-float ef1">✨</span>
+    <span class="emoji-float ef2">🌟</span>
+    <span class="emoji-float ef3">🎨</span>
+    <span class="emoji-float ef4">💫</span>
+    <span class="emoji-float ef5">🦋</span>
+
+    <div class="hero-badge">🕌 MAN 1 Kota · 2024/2025</div>
+
+    <h1 class="hero-title">
+      <span class="line1">X3</span>
+      <span class="line2">AL-QUDDUS</span>
+    </h1>
+
+    <p class="hero-sub">"Yang Maha Suci — Bersama Kita Bersinar ✨"</p>
+
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <span class="stat-icon">🧑‍🎓</span>
+        <div class="stat-info">
+          <div class="num" style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">32</div>
+          <div class="lbl">Siswa</div>
+        </div>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-icon">👩‍🏫</span>
+        <div class="stat-info">
+          <div class="num" style="background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">1</div>
+          <div class="lbl">Wali Kelas</div>
+        </div>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-icon">📖</span>
+        <div class="stat-info">
+          <div class="num" style="background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">'24</div>
+          <div class="lbl">Angkatan</div>
+        </div>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-icon">🏆</span>
+        <div class="stat-info">
+          <div class="num" style="background:var(--grad4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">12</div>
+          <div class="lbl">Prestasi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="pages/struktur.html" class="btn btn-pink">👥 Lihat Anggota</a>
+      <a href="pages/gallery.html" class="btn btn-sky">📸 Lihat Galeri</a>
+    </div>
+  </section>
+
+  <!-- ═══════ COUNTDOWN ═══════ -->
+  <div class="countdown-strip">
+    <div class="countdown-label">⏳ Hitung Mundur — Akhir Tahun Ajaran</div>
+    <div id="countdown" data-target="2025-06-20T00:00:00">
+      <div class="cd-box"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">HARI</div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-box"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">JAM</div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-box"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">MENIT</div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">DETIK</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════ FEATURE GRID ═══════ -->
+  <section class="section-block">
+    <div class="section-tag tag-pink reveal">🎪 Jelajahi</div>
+    <h2 class="section-title reveal">Semua yang Ada di Sini</h2>
+
+    <div class="features-grid">
+      <a href="pages/gallery.html" class="feature-card fc-pink reveal" data-delay="0">
+        <span class="feature-emoji">📸</span>
+        <div class="feature-name">Galeri Foto</div>
+        <div class="feature-desc">Momen indah kelas kita</div>
+      </a>
+      <a href="pages/struktur.html" class="feature-card fc-sky reveal" data-delay="80">
+        <span class="feature-emoji">👥</span>
+        <div class="feature-name">Struktur Kelas</div>
+        <div class="feature-desc">Pengurus & semua anggota</div>
+      </a>
+      <a href="pages/agenda.html" class="feature-card fc-mint reveal" data-delay="160">
+        <span class="feature-emoji">📅</span>
+        <div class="feature-name">Agenda</div>
+        <div class="feature-desc">Jadwal & kegiatan kelas</div>
+      </a>
+      <a href="pages/prestasi.html" class="feature-card fc-yellow reveal" data-delay="240">
+        <span class="feature-emoji">🏆</span>
+        <div class="feature-name">Prestasi</div>
+        <div class="feature-desc">Pencapaian kita bersama</div>
+      </a>
+      <a href="pages/struktur.html#ig" class="feature-card fc-orange reveal" data-delay="320">
+        <span class="feature-emoji">📷</span>
+        <div class="feature-name">Instagram</div>
+        <div class="feature-desc">Follow IG kelas & anggota</div>
+      </a>
+      <a href="pages/agenda.html#tugas" class="feature-card fc-lav reveal" data-delay="400">
+        <span class="feature-emoji">📝</span>
+        <div class="feature-name">Info Tugas</div>
+        <div class="feature-desc">Deadline & mata pelajaran</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════ QUOTE ═══════ -->
+  <div class="quote-strip reveal">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">
+      Ilmu tanpa amal seperti pohon tak berbuah,<br/>
+      amal tanpa ilmu seperti berjalan tanpa arah. 🌿
+    </p>
+    <p class="quote-author">— Motto Kelas X3 AL-QUDDUS</p>
+  </div>
+
+</div><!-- end page-wrap -->
+
+<!-- FOOTER -->
+<footer class="site-footer" style="margin-top:80px;">
+  <div class="footer-logo">X3 AL-QUDDUS</div>
+  <div class="footer-tagline">Yang Maha Suci — Bersama Kita Bersinar</div>
+  <div class="footer-links">
+    <a href="index.html">Beranda</a>
+    <a href="pages/gallery.html">Galeri</a>
+    <a href="pages/struktur.html">Struktur</a>
+    <a href="pages/agenda.html">Agenda</a>
+    <a href="pages/prestasi.html">Prestasi</a>
+  </div>
+  <div class="footer-copy">
+    Dibuat dengan <span>❤️</span> oleh X3 AL-QUDDUS · MAN 1 Kota · 2024/2025
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(12px);">
+  <span id="lightboxClose" style="position:absolute;top:20px;right:24px;font-size:32px;cursor:pointer;color:#fff;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,0.1);">✕</span>
+  <img id="lightboxImg" src="" alt="" style="max-width:90vw;max-height:90vh;border-radius:16px;object-fit:contain;"/>
+</div>
+<style>
+  #lightbox.active { display:flex !important; }
+</style>
+
+<script src="js/main.js"></script>
+<script>
+  // Fix countdown to use the right element IDs
+  const cdEl = document.getElementById('countdown');
+  if(cdEl){
+    const target = new Date(cdEl.dataset.target);
+    function tick(){
+      const diff = target - Date.now();
+      const d=Math.max(0,Math.floor(diff/86400000));
+      const h=Math.max(0,Math.floor((diff%86400000)/3600000));
+      const m=Math.max(0,Math.floor((diff%3600000)/60000));
+      const s=Math.max(0,Math.floor((diff%60000)/1000));
+      document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+      document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+      document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+      document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+    }
+    tick(); setInterval(tick,1000);
+  }
+</script>
+</body>
+</html>

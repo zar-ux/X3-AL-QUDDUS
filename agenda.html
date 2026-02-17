@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>X3 AL-QUDDUS — Agenda</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    /* ── AGENDA CARDS ── */
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media(max-width:700px){ .agenda-grid { grid-template-columns:1fr; } }
+
+    .agenda-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .agenda-card-header {
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .agenda-card-header .icon { font-size: 24px; }
+    .agenda-card-header .title { font-family:'Fredoka One',cursive; font-size:18px; }
+    .agenda-card-body { padding: 20px 24px; }
+
+    /* Event list */
+    .event-list { display:flex; flex-direction:column; gap:12px; }
+    .event-item {
+      display: flex; gap:14px; align-items:flex-start;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .event-item:hover { border-color:var(--pink); background:var(--bg3); transform:translateX(4px); }
+    .event-date {
+      min-width: 52px; text-align:center;
+      padding: 8px 6px; border-radius:10px;
+      font-family:'Fredoka One',cursive;
+    }
+    .event-date .day { font-size:22px; line-height:1; }
+    .event-date .mon { font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; }
+    .event-info .name { font-size:14px; font-weight:700; }
+    .event-info .desc { font-size:12px; color:var(--text2); margin-top:3px; }
+    .event-tag {
+      display:inline-block; font-size:10px; font-weight:700;
+      padding:2px 8px; border-radius:8px; margin-top:6px;
+      letter-spacing:0.08em;
+    }
+
+    /* Jadwal pelajaran */
+    .jadwal-table { width:100%; border-collapse:collapse; }
+    .jadwal-table th {
+      font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;
+      color:var(--text2); padding:8px 12px; text-align:left;
+      border-bottom: 1px solid var(--border);
+    }
+    .jadwal-table td {
+      padding: 10px 12px; font-size:13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .jadwal-table tr:last-child td { border-bottom:none; }
+    .jadwal-table tr:hover td { background:var(--bg2); }
+    .mapel-pill {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:4px 12px; border-radius:10px;
+      font-size:12px; font-weight:700;
+    }
+
+    /* Tugas / deadline */
+    .tugas-list { display:flex; flex-direction:column; gap:10px; }
+    .tugas-item {
+      display:flex; align-items:center; gap:12px;
+      padding: 12px 16px;
+      border-radius:12px;
+      background:var(--bg2);
+      border-left:3px solid var(--pink);
+      transition:all 0.3s;
+    }
+    .tugas-item.done { border-left-color:var(--mint); opacity:0.6; }
+    .tugas-item.done .tugas-name { text-decoration:line-through; }
+    .tugas-check {
+      width:20px; height:20px; border-radius:6px;
+      border:2px solid var(--border);
+      cursor:pointer; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      transition:all 0.3s;
+    }
+    .tugas-check:hover { border-color:var(--mint); }
+    .tugas-item.done .tugas-check { background:var(--mint); border-color:var(--mint); }
+    .tugas-info { flex:1; }
+    .tugas-name { font-size:13px; font-weight:700; }
+    .tugas-meta { font-size:11px; color:var(--text2); margin-top:2px; }
+    .deadline-badge {
+      font-size:10px; font-weight:700; padding:3px 8px;
+      border-radius:8px;
+    }
+    .urgent { background:rgba(255,123,114,0.2); color:var(--coral); }
+    .normal { background:rgba(255,224,102,0.2); color:var(--yellow); }
+    .done-b { background:rgba(94,255,160,0.2); color:var(--mint); }
+
+    /* Full-width row for jadwal */
+    .full-row { grid-column: 1 / -1; }
+
+    /* Tips box */
+    .tips-strip {
+      background: linear-gradient(135deg, rgba(255,110,180,0.1), rgba(94,200,255,0.1));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display:flex; gap:12px; align-items:flex-start;
+      font-size:13px; color:var(--text2);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">X3 AL-QUDDUS</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">🏠 Beranda</a></li>
+    <li><a href="gallery.html">📸 Galeri</a></li>
+    <li><a href="struktur.html">👥 Struktur</a></li>
+    <li><a href="agenda.html">📅 Agenda</a></li>
+    <li><a href="prestasi.html">🏆 Prestasi</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">☀️</button>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+<div class="section-block">
+
+  <div class="page-header reveal">
+    <div class="section-tag tag-mint">📅 Jadwal & Kegiatan</div>
+    <h1 style="background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+      Agenda Kelas
+    </h1>
+    <p>Kegiatan, tugas, dan jadwal pelajaran X3 AL-QUDDUS</p>
+  </div>
+
+  <div class="agenda-grid">
+
+    <!-- ═══ KEGIATAN MENDATANG ═══ -->
+    <div class="agenda-card reveal">
+      <div class="agenda-card-header">
+        <span class="icon">🗓️</span>
+        <div>
+          <div class="title">Kegiatan Mendatang</div>
+          <div style="font-size:12px;color:var(--text2);">Jadwal penting kelas</div>
+        </div>
+      </div>
+      <div class="agenda-card-body">
+        <div class="event-list">
+          <div class="event-item">
+            <div class="event-date" style="background:rgba(255,110,180,0.15);">
+              <div class="day" style="color:var(--pink)">20</div>
+              <div class="mon" style="color:var(--pink)">Feb</div>
+            </div>
+            <div class="event-info">
+              <div class="name">Ujian Tengah Semester</div>
+              <div class="desc">UTS Genap 2024/2025</div>
+              <span class="event-tag" style="background:rgba(255,110,180,0.15);color:var(--pink);">📝 Ujian</span>
+            </div>
+          </div>
+          <div class="event-item">
+            <div class="event-date" style="background:rgba(94,200,255,0.15);">
+              <div class="day" style="color:var(--sky)">28</div>
+              <div class="mon" style="color:var(--sky)">Feb</div>
+            </div>
+            <div class="event-info">
+              <div class="name">Study Tour Jogja</div>
+              <div class="desc">Kunjungan edukasi & wisata budaya</div>
+              <span class="event-tag" style="background:rgba(94,200,255,0.15);color:var(--sky);">🏕️ Outing</span>
+            </div>
+          </div>
+          <div class="event-item">
+            <div class="event-date" style="background:rgba(94,255,160,0.15);">
+              <div class="day" style="color:var(--mint)">05</div>
+              <div class="mon" style="color:var(--mint)">Mar</div>
+            </div>
+            <div class="event-info">
+              <div class="name">Pensi & Bazaar Sekolah</div>
+              <div class="desc">Perlombaan & pameran karya siswa</div>
+              <span class="event-tag" style="background:rgba(94,255,160,0.15);color:var(--mint);">🎉 Event</span>
+            </div>
+          </div>
+          <div class="event-item">
+            <div class="event-date" style="background:rgba(255,171,94,0.15);">
+              <div class="day" style="color:var(--orange)">15</div>
+              <div class="mon" style="color:var(--orange)">Mar</div>
+            </div>
+            <div class="event-info">
+              <div class="name">Buka Puasa Bersama</div>
+              <div class="desc">Iftar bersama seluruh anggota kelas</div>
+              <span class="event-tag" style="background:rgba(255,171,94,0.15);color:var(--orange);">🌙 Ramadan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TUGAS & DEADLINE ═══ -->
+    <div class="agenda-card reveal" id="tugas">
+      <div class="agenda-card-header">
+        <span class="icon">📝</span>
+        <div>
+          <div class="title">Tugas & Deadline</div>
+          <div style="font-size:12px;color:var(--text2);">Klik untuk tandai selesai ✅</div>
+        </div>
+      </div>
+      <div class="agenda-card-body">
+        <div class="tugas-list" id="tugasList">
+          <!-- generated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ JADWAL PELAJARAN (full width) ═══ -->
+    <div class="agenda-card full-row reveal">
+      <div class="agenda-card-header">
+        <span class="icon">📚</span>
+        <div>
+          <div class="title">Jadwal Pelajaran</div>
+          <div style="font-size:12px;color:var(--text2);">Senin – Jumat · X3 AL-QUDDUS</div>
+        </div>
+      </div>
+      <div class="agenda-card-body" style="overflow-x:auto;">
+        <table class="jadwal-table">
+          <thead>
+            <tr>
+              <th>Jam</th>
+              <th>Senin</th>
+              <th>Selasa</th>
+              <th>Rabu</th>
+              <th>Kamis</th>
+              <th>Jumat</th>
+            </tr>
+          </thead>
+          <tbody id="jadwalBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- end agenda-grid -->
+
+  <div class="tips-strip reveal" style="margin-top:24px;">
+    <span style="font-size:20px;">💡</span>
+    <div><strong>Tips:</strong> Klik checkbox tugas untuk menandainya selesai. Edit file <code>agenda.html</code> untuk mengubah jadwal pelajaran dan kegiatan sesuai kelas kalian.</div>
+  </div>
+
+</div>
+</div>
+
+<footer class="site-footer" style="margin-top:40px;">
+  <div class="footer-logo">X3 AL-QUDDUS</div>
+  <div class="footer-tagline">Yang Maha Suci — Bersama Kita Bersinar</div>
+  <div class="footer-links">
+    <a href="../index.html">Beranda</a><a href="gallery.html">Galeri</a>
+    <a href="struktur.html">Struktur</a><a href="agenda.html">Agenda</a>
+    <a href="prestasi.html">Prestasi</a>
+  </div>
+  <div class="footer-copy">Dibuat dengan <span>❤️</span> · MAN 1 Kota · 2024/2025</div>
+</footer>
+
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;"><span id="lightboxClose" style="position:absolute;top:20px;right:24px;font-size:32px;cursor:pointer;color:#fff;">✕</span><img id="lightboxImg" src="" alt="" style="max-width:90vw;max-height:90vh;border-radius:16px;"/></div>
+<style>#lightbox.active{display:flex!important;}</style>
+<script src="../js/main.js"></script>
+<script>
+// ── TUGAS DATA ──
+const tugasData = [
+  { name:"Laporan Praktikum Kimia", mapel:"Kimia", deadline:"18 Feb", status:"urgent" },
+  { name:"Essay Bahasa Indonesia 500 kata", mapel:"B. Indonesia", deadline:"20 Feb", status:"normal" },
+  { name:"Soal Latihan Mat Bab 5", mapel:"Matematika", deadline:"21 Feb", status:"normal" },
+  { name:"Presentasi Sejarah Kebudayaan", mapel:"SKI", deadline:"25 Feb", status:"normal" },
+  { name:"Mind Map Biologi Sel", mapel:"Biologi", deadline:"10 Feb", status:"done" },
+  { name:"PR Fisika Gerak Melingkar", mapel:"Fisika", deadline:"12 Feb", status:"done" },
+];
+
+const mapelColors = {
+  "Kimia":       ["rgba(255,110,180,0.15)","#ff6eb4"],
+  "B. Indonesia":["rgba(94,200,255,0.15)","#5ec8ff"],
+  "Matematika":  ["rgba(255,224,102,0.15)","#ffe066"],
+  "SKI":         ["rgba(94,255,160,0.15)","#5effa0"],
+  "Biologi":     ["rgba(29,233,182,0.15)","#1de9b6"],
+  "Fisika":      ["rgba(199,125,255,0.15)","#c77dff"],
+};
+
+const deadlineClass = { urgent:"urgent", normal:"normal", done:"done-b" };
+const deadlineText  = { urgent:"🔴 Segera!", normal:"🟡 Mendatang", done:"✅ Selesai" };
+
+const tugasList = document.getElementById('tugasList');
+tugasData.forEach((t, i) => {
+  const isDone = t.status === 'done';
+  const c = mapelColors[t.mapel] || ["rgba(255,171,94,0.15)","#ffab5e"];
+  const div = document.createElement('div');
+  div.className = `tugas-item${isDone?' done':''}`;
+  div.innerHTML = `
+    <div class="tugas-check" onclick="toggleTugas(this)">
+      ${isDone ? '✓' : ''}
+    </div>
+    <div class="tugas-info">
+      <div class="tugas-name">${t.name}</div>
+      <div class="tugas-meta">
+        <span style="display:inline-block;background:${c[0]};color:${c[1]};padding:1px 8px;border-radius:6px;font-size:10px;font-weight:700;">${t.mapel}</span>
+        · Deadline: ${t.deadline}
+      </div>
+    </div>
+    <span class="deadline-badge ${deadlineClass[t.status]}">${deadlineText[t.status]}</span>
+  `;
+  tugasList.appendChild(div);
+});
+
+function toggleTugas(el) {
+  const item = el.closest('.tugas-item');
+  const isDone = item.classList.toggle('done');
+  el.innerHTML = isDone ? '✓' : '';
+  const badge = item.querySelector('.deadline-badge');
+  badge.className = 'deadline-badge ' + (isDone ? 'done-b' : 'normal');
+  badge.textContent = isDone ? '✅ Selesai' : '🟡 Mendatang';
+}
+
+// ── JADWAL DATA ──
+const jadwal = [
+  ["07.00–07.45","Matematika","Fisika","B. Indonesia","Matematika","Penjaskes"],
+  ["07.45–08.30","Matematika","Fisika","B. Indonesia","Kimia","Penjaskes"],
+  ["08.30–09.15","Biologi","Sejarah","Kimia","Kimia","SKI"],
+  ["09.15–09.30","—","—","🍵 Istirahat","—","—"],
+  ["09.30–10.15","Biologi","Sejarah","Bahasa Arab","Fisika","B. Inggris"],
+  ["10.15–11.00","B. Inggris","PKn","Bahasa Arab","Fisika","B. Inggris"],
+  ["11.00–11.45","B. Inggris","PKn","Seni Budaya","Biologi","—"],
+  ["11.45–12.30","—","—","🕌 Sholat & Istirahat","—","—"],
+  ["12.30–13.15","SKI","Matematika","Seni Budaya","B. Indonesia","—"],
+  ["13.15–14.00","PKn","B. Inggris","—","B. Indonesia","—"],
+];
+
+const colors = {
+  "Matematika":  "rgba(255,224,102,0.15);color:#c9900a",
+  "Fisika":      "rgba(199,125,255,0.15);color:#c77dff",
+  "B. Indonesia":"rgba(94,200,255,0.15);color:#5ec8ff",
+  "Kimia":       "rgba(255,110,180,0.15);color:#ff6eb4",
+  "Biologi":     "rgba(29,233,182,0.15);color:#1de9b6",
+  "Sejarah":     "rgba(255,171,94,0.15);color:#ffab5e",
+  "Bahasa Arab": "rgba(94,255,160,0.15);color:#5effa0",
+  "B. Inggris":  "rgba(255,123,114,0.15);color:#ff7b72",
+  "PKn":         "rgba(199,125,255,0.15);color:#c77dff",
+  "Seni Budaya": "rgba(255,110,180,0.15);color:#ff6eb4",
+  "SKI":         "rgba(94,255,160,0.15);color:#5effa0",
+  "Penjaskes":   "rgba(94,200,255,0.15);color:#5ec8ff",
+};
+
+const tbody = document.getElementById('jadwalBody');
+jadwal.forEach(row => {
+  const tr = document.createElement('tr');
+  const [jam,...mapels] = row;
+  let html = `<td style="font-size:11px;color:var(--text2);white-space:nowrap;">${jam}</td>`;
+  mapels.forEach(m => {
+    if(m === '—' || m.includes('Istirahat') || m.includes('Sholat')){
+      html += `<td style="color:var(--text3);font-size:12px;text-align:center;">${m}</td>`;
+    } else {
+      const c = colors[m] || "rgba(255,255,255,0.05);color:var(--text2)";
+      html += `<td><span class="mapel-pill" style="background:${c.split(';')[0]};${c.split(';')[1]};">${m}</span></td>`;
+    }
+  });
+  tr.innerHTML = html;
+  tbody.appendChild(tr);
+});
+
+// re-observe
+document.querySelectorAll('.reveal').forEach(el=>{
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.05});
+  io.observe(el);
+});
+</script>
+</body>
+</html>

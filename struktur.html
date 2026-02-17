@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>X3 AL-QUDDUS — Struktur Kelas</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    /* ── WALI KELAS CARD ── */
+    .wali-section { text-align:center; margin-bottom: 60px; }
+    .wali-card {
+      display: inline-flex; flex-direction: column;
+      align-items: center; gap: 16px;
+      background: var(--card);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      border-radius: 24px;
+      padding: 40px 48px;
+      position: relative;
+      max-width: 380px; width: 100%;
+    }
+    .wali-card::before {
+      content: '';
+      position: absolute; inset: -2px;
+      border-radius: 26px;
+      background: var(--grad1);
+      z-index: -1;
+    }
+    .wali-badge {
+      background: var(--grad1);
+      color: #fff; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 20px;
+      margin-bottom: 4px;
+    }
+    .wali-avatar {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px;
+      box-shadow: 0 8px 32px rgba(255,110,180,0.3);
+      border: 3px solid rgba(255,255,255,0.15);
+    }
+    .wali-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 26px;
+    }
+    .wali-mapel { font-size: 14px; color: var(--text2); }
+
+    /* ── ORG CHART ── */
+    .org-chart { margin-bottom: 60px; }
+    .org-row {
+      display: flex; justify-content: center;
+      gap: 20px; flex-wrap: wrap;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .org-row::before {
+      content: '';
+      position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+      width: 2px; height: 16px;
+      background: var(--border);
+    }
+    .org-row:last-child::before { display:none; }
+
+    .org-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+      min-width: 150px;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .org-card:hover { transform:translateY(-4px); box-shadow: var(--shadow); }
+    .org-card .role-badge {
+      font-size: 10px; font-weight:700; letter-spacing:0.15em;
+      text-transform:uppercase; padding:3px 10px;
+      border-radius:10px; margin-bottom:8px;
+      display:inline-block;
+    }
+    .badge-ketua  { background:rgba(255,110,180,0.2); color:var(--pink); }
+    .badge-wakil  { background:rgba(94,200,255,0.2);  color:var(--sky); }
+    .badge-sek    { background:rgba(94,255,160,0.2);  color:var(--mint); }
+    .badge-bend   { background:rgba(255,224,102,0.2); color:var(--yellow); }
+    .badge-sie    { background:rgba(199,125,255,0.2); color:var(--lavender); }
+
+    .org-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight:800;
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+    }
+    .org-name { font-size:13px; font-weight:700; }
+    .org-ig   { font-size:11px; color:var(--text2); margin-top:4px; }
+
+    /* connector lines */
+    .org-connector {
+      display: flex; justify-content:center;
+      gap: 0; margin-bottom: 0;
+    }
+    .conn-line { flex:1; height:2px; background:var(--border); margin-top:0; }
+
+    /* ── SEARCH & FILTER ── */
+    .filter-bar {
+      display: flex; gap: 12px; align-items: center;
+      flex-wrap: wrap; margin-bottom: 28px;
+    }
+    .search-box {
+      flex: 1; min-width: 200px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 50px; padding: 10px 20px;
+      color: var(--text); font-family:'Nunito',sans-serif; font-size:14px;
+      outline: none; transition: border 0.3s;
+    }
+    .search-box:focus { border-color: var(--pink); }
+    .search-box::placeholder { color:var(--text3); }
+
+    .filter-btns { display:flex; gap:8px; flex-wrap:wrap; }
+    .fb {
+      padding: 8px 16px; border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card); color: var(--text2);
+      font-family:'Nunito',sans-serif; font-weight:700;
+      font-size:12px; cursor:pointer; transition:all 0.3s;
+    }
+    .fb:hover, .fb.active-filter { background:var(--grad1); color:#fff; border-color:transparent; }
+
+    /* ── MEMBER GRID ── */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px,1fr));
+      gap: 14px;
+    }
+    .member-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 14px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      transition: all 0.35s cubic-bezier(.23,1,.32,1);
+    }
+    .member-card:hover {
+      transform: translateY(-8px) rotate(0.5deg);
+      box-shadow: var(--shadow-hover);
+    }
+    .member-card::before {
+      content:''; position:absolute; inset:0;
+      opacity:0; transition:opacity 0.3s;
+    }
+    .member-card:hover::before { opacity:1; }
+
+    .mc-num {
+      position:absolute; top:10px; right:12px;
+      font-size:10px; font-weight:700; color:var(--text3);
+      font-family:'Fredoka One',cursive;
+    }
+    .mc-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 22px; color: #fff;
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+    .mc-role-badge {
+      display: inline-block;
+      font-size: 10px; font-weight:700;
+      letter-spacing:0.1em; text-transform:uppercase;
+      padding: 3px 10px; border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .mc-name { font-size:13px; font-weight:700; margin-bottom:4px; line-height:1.3; }
+
+    .mc-ig-btn {
+      display: inline-flex; align-items:center; gap:5px;
+      font-size: 11px; color: var(--text2);
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 5px 12px;
+      text-decoration: none; margin-top: 8px;
+      transition: all 0.3s; cursor: pointer;
+    }
+    .mc-ig-btn:hover { color:var(--pink); border-color:var(--pink); background: rgba(255,110,180,0.1); }
+
+    /* ── CLASS IG ── */
+    .class-ig-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      display: flex; align-items: center; gap: 40px;
+      flex-wrap: wrap;
+      position: relative; overflow: hidden;
+    }
+    .class-ig-block::before {
+      content: '';
+      position:absolute; top:-80px; right:-80px;
+      width:300px; height:300px; border-radius:50%;
+      background: radial-gradient(circle, rgba(255,110,180,0.1), transparent 70%);
+    }
+    .ig-big { font-size: 72px; }
+    .ig-content { flex: 1; min-width: 220px; }
+    .ig-handle {
+      font-family: 'Fredoka One', cursive;
+      font-size: 36px;
+      background: var(--grad1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 8px;
+    }
+    .ig-desc { color:var(--text2); font-size:15px; margin-bottom:20px; }
+    .ig-stats { display:flex; gap:20px; margin-bottom:20px; }
+    .ig-stat { text-align:center; }
+    .ig-stat .n { font-family:'Fredoka One',cursive; font-size:22px; color:var(--pink); }
+    .ig-stat .l { font-size:11px; color:var(--text2); font-weight:700; }
+
+    @media(max-width:600px){
+      .class-ig-block { flex-direction:column; text-align:center; padding:28px; }
+      .ig-stats { justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">X3 AL-QUDDUS</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">🏠 Beranda</a></li>
+    <li><a href="gallery.html">📸 Galeri</a></li>
+    <li><a href="struktur.html">👥 Struktur</a></li>
+    <li><a href="agenda.html">📅 Agenda</a></li>
+    <li><a href="prestasi.html">🏆 Prestasi</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">☀️</button>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="section-block">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header reveal">
+      <div class="section-tag tag-sky">👥 Keluarga Kelas</div>
+      <h1 style="background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+        Struktur Kelas
+      </h1>
+      <p>Wali kelas, pengurus, dan seluruh anggota X3 AL-QUDDUS</p>
+    </div>
+
+    <!-- ═══════ WALI KELAS ═══════ -->
+    <section>
+      <div class="section-tag tag-pink reveal">👩‍🏫 Pembimbing</div>
+      <h2 class="section-title reveal">Wali Kelas</h2>
+      <div class="wali-section reveal">
+        <div class="wali-card">
+          <div class="wali-badge">✨ Wali Kelas X3</div>
+          <div class="wali-avatar">👩‍🏫</div>
+          <div class="wali-name">Ibu Siti Rahmawati, S.Pd.</div>
+          <div class="wali-mapel">📚 Mata Pelajaran: Matematika</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">📞 Ganti dengan kontak asli</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ ORG CHART ═══════ -->
+    <section>
+      <div class="section-tag tag-mint reveal">📊 Kepengurusan</div>
+      <h2 class="section-title reveal">Struktur Pengurus</h2>
+
+      <div class="org-chart reveal">
+        <!-- Ketua -->
+        <div class="org-row">
+          <div class="org-card">
+            <div class="role-badge badge-ketua">👑 Ketua Kelas</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#ff6eb4,#c77dff);">AF</div>
+            <div class="org-name">Ahmad Fauzi Ramadhan</div>
+            <div class="org-ig">@ahmad.fauzi</div>
+          </div>
+        </div>
+        <!-- Wakil -->
+        <div class="org-row">
+          <div class="org-card">
+            <div class="role-badge badge-wakil">⭐ Wakil Ketua</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#5ec8ff,#5effa0);">SN</div>
+            <div class="org-name">Siti Nur Aisyah</div>
+            <div class="org-ig">@siti.aisyah</div>
+          </div>
+        </div>
+        <!-- Sek & Bend -->
+        <div class="org-row" style="gap:32px;">
+          <div class="org-card">
+            <div class="role-badge badge-sek">📝 Sekretaris I</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#5effa0,#1de9b6);">MR</div>
+            <div class="org-name">Muhammad Rizki</div>
+            <div class="org-ig">@m.rizki</div>
+          </div>
+          <div class="org-card">
+            <div class="role-badge badge-sek">📝 Sekretaris II</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#5effa0,#5ec8ff);">FA</div>
+            <div class="org-name">Fatimah Az-Zahra</div>
+            <div class="org-ig">@fatimah.azz</div>
+          </div>
+          <div class="org-card">
+            <div class="role-badge badge-bend">💰 Bendahara I</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#ffe066,#ffab5e);">NH</div>
+            <div class="org-name">Nur Halimah</div>
+            <div class="org-ig">@nur.halimah</div>
+          </div>
+          <div class="org-card">
+            <div class="role-badge badge-bend">💰 Bendahara II</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#ffab5e,#ff7b72);">KP</div>
+            <div class="org-name">Khadijah Putri</div>
+            <div class="org-ig">@khadijah.p</div>
+          </div>
+        </div>
+        <!-- Seksi -->
+        <div class="org-row" style="gap:16px;">
+          <div class="org-card">
+            <div class="role-badge badge-sie">📣 Sie Humas</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#c77dff,#ff6eb4);">YA</div>
+            <div class="org-name">Yusuf Al-Farabi</div>
+            <div class="org-ig">@yusuf.farabi</div>
+          </div>
+          <div class="org-card">
+            <div class="role-badge badge-sie">📚 Sie Belajar</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#5ec8ff,#c77dff);">IS</div>
+            <div class="org-name">Ibrahim Siddiq</div>
+            <div class="org-ig">@ibrahim.sdq</div>
+          </div>
+          <div class="org-card">
+            <div class="role-badge badge-sie">⚽ Sie OR & Seni</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#5effa0,#5ec8ff);">OA</div>
+            <div class="org-name">Omar Abdillah</div>
+            <div class="org-ig">@omar.abd</div>
+          </div>
+          <div class="org-card">
+            <div class="role-badge badge-sie">🕌 Sie Keagamaan</div>
+            <div class="org-avatar" style="background:linear-gradient(135deg,#ffe066,#5effa0);">AS</div>
+            <div class="org-name">Aisyah Maharani</div>
+            <div class="org-ig">@aisyah.mhr</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ ALL MEMBERS ═══════ -->
+    <section>
+      <div class="section-tag tag-yellow reveal">🧑‍🤝‍🧑 Anggota</div>
+      <h2 class="section-title reveal">Seluruh Anggota Kelas</h2>
+
+      <div class="filter-bar reveal">
+        <input class="search-box" id="memberSearch" type="text" placeholder="🔍 Cari nama anggota..."/>
+        <div class="filter-btns">
+          <button class="fb active-filter" data-filter="all">Semua</button>
+          <button class="fb" data-filter="pengurus">Pengurus</button>
+          <button class="fb" data-filter="anggota">Anggota</button>
+        </div>
+      </div>
+
+      <div class="member-grid" id="memberGrid"></div>
+    </section>
+
+    <!-- ═══════ CLASS IG ═══════ -->
+    <section id="ig">
+      <div class="section-tag tag-pink reveal">📱 Sosial Media</div>
+      <h2 class="section-title reveal">Instagram Kelas</h2>
+
+      <div class="class-ig-block reveal">
+        <div class="ig-big">📸</div>
+        <div class="ig-content">
+          <div class="ig-handle">@x3.alquddus</div>
+          <p class="ig-desc">Ikuti perjalanan kelas X3 AL-QUDDUS — momen seru, prestasi, dan kenangan tak terlupakan!</p>
+          <div class="ig-stats">
+            <div class="ig-stat"><div class="n">32</div><div class="l">Anggota</div></div>
+            <div class="ig-stat"><div class="n">100+</div><div class="l">Postingan</div></div>
+            <div class="ig-stat"><div class="n">2024</div><div class="l">Bergabung</div></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://instagram.com/x3.alquddus" target="_blank" class="btn btn-pink">📷 Follow Sekarang</a>
+            <button class="btn btn-outline copy-ig" data-ig="@x3.alquddus">📋 Salin Handle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end section-block -->
+</div><!-- end page-wrap -->
+
+<footer class="site-footer" style="margin-top:40px;">
+  <div class="footer-logo">X3 AL-QUDDUS</div>
+  <div class="footer-tagline">Yang Maha Suci — Bersama Kita Bersinar</div>
+  <div class="footer-links">
+    <a href="../index.html">Beranda</a>
+    <a href="gallery.html">Galeri</a>
+    <a href="struktur.html">Struktur</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="prestasi.html">Prestasi</a>
+  </div>
+  <div class="footer-copy">Dibuat dengan <span>❤️</span> · MAN 1 Kota · 2024/2025</div>
+</footer>
+
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(12px);">
+  <span id="lightboxClose" style="position:absolute;top:20px;right:24px;font-size:32px;cursor:pointer;color:#fff;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,0.1);">✕</span>
+  <img id="lightboxImg" src="" alt="" style="max-width:90vw;max-height:90vh;border-radius:16px;object-fit:contain;"/>
+</div>
+<style>#lightbox.active{display:flex!important;}</style>
+
+<script src="../js/main.js"></script>
+<script>
+const members = [
+  { name:"Ahmad Fauzi Ramadhan", role:"pengurus", label:"Ketua Kelas",       ig:"@ahmad.fauzi", colors:["#ff6eb4","#c77dff"] },
+  { name:"Siti Nur Aisyah",      role:"pengurus", label:"Wakil Ketua",       ig:"@siti.aisyah", colors:["#5ec8ff","#5effa0"] },
+  { name:"Muhammad Rizki",       role:"pengurus", label:"Sekretaris I",      ig:"@m.rizki",     colors:["#5effa0","#1de9b6"] },
+  { name:"Fatimah Az-Zahra",     role:"pengurus", label:"Sekretaris II",     ig:"@fatimah.azz", colors:["#5effa0","#5ec8ff"] },
+  { name:"Nur Halimah",          role:"pengurus", label:"Bendahara I",       ig:"@nur.halimah", colors:["#ffe066","#ffab5e"] },
+  { name:"Khadijah Putri",       role:"pengurus", label:"Bendahara II",      ig:"@khadijah.p",  colors:["#ffab5e","#ff7b72"] },
+  { name:"Yusuf Al-Farabi",      role:"pengurus", label:"Sie Humas",         ig:"@yusuf.farabi",colors:["#c77dff","#ff6eb4"] },
+  { name:"Ibrahim Siddiq",       role:"pengurus", label:"Sie Belajar",       ig:"@ibrahim.sdq", colors:["#5ec8ff","#c77dff"] },
+  { name:"Omar Abdillah",        role:"pengurus", label:"Sie OR & Seni",     ig:"@omar.abd",    colors:["#5effa0","#5ec8ff"] },
+  { name:"Aisyah Maharani",      role:"pengurus", label:"Sie Keagamaan",     ig:"@aisyah.mhr",  colors:["#ffe066","#5effa0"] },
+  { name:"Abdullah Hakim",       role:"anggota",  label:"Anggota",           ig:"@abd.hakim",   colors:["#ff6eb4","#ffab5e"] },
+  { name:"Zainab Syakira",       role:"anggota",  label:"Anggota",           ig:"@zainab.syk",  colors:["#c77dff","#5ec8ff"] },
+  { name:"Hasan Basri",          role:"anggota",  label:"Anggota",           ig:"@hasan.bsr",   colors:["#5effa0","#ffe066"] },
+  { name:"Maryam Sholehah",      role:"anggota",  label:"Anggota",           ig:"@maryam.shl",  colors:["#ff7b72","#ff6eb4"] },
+  { name:"Umar Farouq",          role:"anggota",  label:"Anggota",           ig:"@umar.frq",    colors:["#5ec8ff","#5effa0"] },
+  { name:"Ruqayyah Dewi",        role:"anggota",  label:"Anggota",           ig:"@ruqayyah.d",  colors:["#ffab5e","#ffe066"] },
+  { name:"Bilal Kurniawan",      role:"anggota",  label:"Anggota",           ig:"@bilal.krn",   colors:["#c77dff","#ff6eb4"] },
+  { name:"Safiyyah Lestari",     role:"anggota",  label:"Anggota",           ig:"@safiyyah.l",  colors:["#1de9b6","#5effa0"] },
+  { name:"Tariq Haidar",         role:"anggota",  label:"Anggota",           ig:"@tariq.hdr",   colors:["#ff6eb4","#c77dff"] },
+  { name:"Hafsah Nugraha",       role:"anggota",  label:"Anggota",           ig:"@hafsah.ngr",  colors:["#5ec8ff","#1de9b6"] },
+  { name:"Khalid Mubarak",       role:"anggota",  label:"Anggota",           ig:"@khalid.mbr",  colors:["#ffe066","#ffab5e"] },
+  { name:"Sumayyah Fitriani",    role:"anggota",  label:"Anggota",           ig:"@sumayyah.f",  colors:["#ff7b72","#ffab5e"] },
+  { name:"Nuh Ardiansyah",       role:"anggota",  label:"Anggota",           ig:"@nuh.ardi",    colors:["#5effa0","#5ec8ff"] },
+  { name:"Aminah Rahayu",        role:"anggota",  label:"Anggota",           ig:"@aminah.rhy",  colors:["#c77dff","#5effa0"] },
+  { name:"Salim Prasetyo",       role:"anggota",  label:"Anggota",           ig:"@salim.prs",   colors:["#ff6eb4","#5ec8ff"] },
+  { name:"Lubna Oktavia",        role:"anggota",  label:"Anggota",           ig:"@lubna.okt",   colors:["#ffe066","#5effa0"] },
+  { name:"Idris Santoso",        role:"anggota",  label:"Anggota",           ig:"@idris.sts",   colors:["#ffab5e","#c77dff"] },
+  { name:"Ramlah Pertiwi",       role:"anggota",  label:"Anggota",           ig:"@ramlah.ptw",  colors:["#5ec8ff","#ff6eb4"] },
+  { name:"Luqman Hakim",         role:"anggota",  label:"Anggota",           ig:"@luqman.hkm",  colors:["#5effa0","#ffe066"] },
+  { name:"Asiyah Wulandari",     role:"anggota",  label:"Anggota",           ig:"@asiyah.wld",  colors:["#1de9b6","#5ec8ff"] },
+  { name:"Mikail Setiawan",      role:"anggota",  label:"Anggota",           ig:"@mikail.stw",  colors:["#ff7b72","#c77dff"] },
+  { name:"Rabi'ah Cahyani",      role:"anggota",  label:"Anggota",           ig:"@rabiah.chy",  colors:["#c77dff","#ff6eb4"] },
+];
+
+const badgeMap = {
+  pengurus: { bg:"rgba(255,110,180,0.18)", color:"#ff6eb4" },
+  anggota:  { bg:"rgba(94,200,255,0.18)",  color:"#5ec8ff" }
+};
+
+const grid = document.getElementById('memberGrid');
+members.forEach((m, i) => {
+  const initials = m.name.split(' ').slice(0,2).map(w=>w[0]).join('');
+  const b = badgeMap[m.role];
+  const card = document.createElement('div');
+  card.className = 'member-card reveal';
+  card.dataset.delay = (i % 8) * 60;
+  card.dataset.role = m.role;
+  card.dataset.name = m.name.toLowerCase();
+  card.style.setProperty('--glow', m.colors[0] + '22');
+  card.innerHTML = `
+    <span class="mc-num">${String(i+1).padStart(2,'0')}</span>
+    <div class="mc-avatar" style="background:linear-gradient(135deg,${m.colors[0]},${m.colors[1]})">${initials}</div>
+    <div class="mc-role-badge" style="background:${b.bg};color:${b.color};">${m.label}</div>
+    <div class="mc-name">${m.name}</div>
+    <a href="https://instagram.com/${m.ig.replace('@','')}" target="_blank" class="mc-ig-btn">
+      📷 ${m.ig}
+    </a>
+  `;
+  grid.appendChild(card);
+});
+
+// re-observe new elements
+document.querySelectorAll('.reveal').forEach(el => {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('visible'), parseInt(e.target.dataset.delay)||0);
+      }
+    });
+  }, {threshold:0.05});
+  io.observe(el);
+});
+</script>
+</body>
+</html>

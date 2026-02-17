@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>X3 AL-QUDDUS — Galeri</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .gallery-filter {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 36px;
+    }
+    .gfb {
+      padding: 9px 20px; border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--card); color: var(--text2);
+      font-family:'Nunito',sans-serif; font-weight:700;
+      font-size:13px; cursor:pointer; transition:all 0.3s;
+    }
+    .gfb:hover { border-color:var(--pink); color:var(--pink); }
+    .gfb.active {
+      background: var(--grad1);
+      color: #fff; border-color:transparent;
+      box-shadow: 0 4px 16px rgba(255,110,180,0.3);
+    }
+
+    /* Masonry grid */
+    .gallery-masonry {
+      columns: 3;
+      column-gap: 14px;
+    }
+    @media(max-width:900px){ .gallery-masonry { columns:2; } }
+    @media(max-width:480px){ .gallery-masonry { columns:1; } }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+    }
+    .gallery-item:hover .gallery-overlay { opacity:1; }
+    .gallery-item img {
+      width:100%; display:block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform:scale(1.06); }
+
+    /* Placeholder */
+    .photo-placeholder {
+      width:100%;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:10px; padding: 40px 20px;
+      background: linear-gradient(135deg, var(--bg3), var(--bg2));
+      color: var(--text2);
+      font-size:13px; text-align:center;
+    }
+    .photo-placeholder .ph-icon { font-size:36px; opacity:0.5; }
+    .photo-placeholder .ph-tag {
+      display:inline-block;
+      font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;
+      padding:3px 10px; border-radius:10px;
+      background:rgba(255,110,180,0.15); color:var(--pink);
+    }
+
+    .gallery-overlay {
+      position:absolute; inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+      opacity:0; transition:opacity 0.3s;
+      display:flex; align-items:flex-end; padding:16px;
+    }
+    .gallery-caption { color:#fff; font-size:13px; font-weight:700; }
+    .gallery-cat-badge {
+      position:absolute; top:12px; left:12px;
+      font-size:10px; font-weight:700; letter-spacing:0.1em;
+      padding:3px 10px; border-radius:10px;
+      background:rgba(0,0,0,0.5); color:#fff;
+      backdrop-filter:blur(4px);
+    }
+
+    /* Upload tip */
+    .upload-tip {
+      background: var(--card);
+      border: 1.5px dashed var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      margin-top: 32px;
+      color: var(--text2);
+      font-size: 14px;
+    }
+    .upload-tip code {
+      background: var(--bg2);
+      padding: 2px 8px; border-radius: 6px;
+      font-size:12px; color:var(--pink);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">X3 AL-QUDDUS</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">🏠 Beranda</a></li>
+    <li><a href="gallery.html">📸 Galeri</a></li>
+    <li><a href="struktur.html">👥 Struktur</a></li>
+    <li><a href="agenda.html">📅 Agenda</a></li>
+    <li><a href="prestasi.html">🏆 Prestasi</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">☀️</button>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="section-block">
+
+    <div class="page-header reveal">
+      <div class="section-tag tag-pink">📸 Kenangan Indah</div>
+      <h1 style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+        Galeri Kelas
+      </h1>
+      <p>Semua momen berharga kelas X3 AL-QUDDUS</p>
+    </div>
+
+    <!-- Filter -->
+    <div class="gallery-filter reveal">
+      <button class="gfb active" data-cat="all">🌟 Semua</button>
+      <button class="gfb" data-cat="bersama">👥 Foto Bersama</button>
+      <button class="gfb" data-cat="belajar">📚 Belajar</button>
+      <button class="gfb" data-cat="event">🎉 Event</button>
+      <button class="gfb" data-cat="outing">🏕️ Outing</button>
+      <button class="gfb" data-cat="ekskul">⚽ Ekskul</button>
+    </div>
+
+    <!-- Masonry Gallery -->
+    <div class="gallery-masonry" id="galleryGrid">
+
+      <!-- Foto Bersama -->
+      <div class="gallery-item reveal" data-cat="bersama" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:280px;">
+          <div class="ph-icon">📸</div>
+          <span class="ph-tag">Foto Bersama</span>
+          <span>Foto Kelas Perdana</span>
+        </div>
+        <div class="gallery-cat-badge">👥 Bersama</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Foto Kelas Perdana 2024</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="belajar" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:180px;">
+          <div class="ph-icon">📚</div>
+          <span class="ph-tag">Belajar</span>
+          <span>Presentasi Kelompok</span>
+        </div>
+        <div class="gallery-cat-badge">📚 Belajar</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Presentasi Kelompok</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="event" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:220px;">
+          <div class="ph-icon">🎉</div>
+          <span class="ph-tag">Event</span>
+          <span>Peringatan HUT RI</span>
+        </div>
+        <div class="gallery-cat-badge">🎉 Event</div>
+        <div class="gallery-overlay"><span class="gallery-caption">HUT RI ke-79</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="outing" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:300px;">
+          <div class="ph-icon">🏕️</div>
+          <span class="ph-tag">Outing</span>
+          <span>Study Tour Bandung</span>
+        </div>
+        <div class="gallery-cat-badge">🏕️ Outing</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Study Tour Bandung</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="ekskul" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:190px;">
+          <div class="ph-icon">⚽</div>
+          <span class="ph-tag">Ekskul</span>
+          <span>Turnamen Futsal</span>
+        </div>
+        <div class="gallery-cat-badge">⚽ Ekskul</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Turnamen Futsal Antar Kelas</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="belajar" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:160px;">
+          <div class="ph-icon">🔬</div>
+          <span class="ph-tag">Belajar</span>
+          <span>Praktikum Kimia</span>
+        </div>
+        <div class="gallery-cat-badge">📚 Belajar</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Praktikum Kimia</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="event" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:250px;">
+          <div class="ph-icon">🎭</div>
+          <span class="ph-tag">Event</span>
+          <span>Pensi & Bazaar Sekolah</span>
+        </div>
+        <div class="gallery-cat-badge">🎉 Event</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Pensi & Bazaar 2024</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="bersama" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:200px;">
+          <div class="ph-icon">🌙</div>
+          <span class="ph-tag">Bersama</span>
+          <span>Buka Puasa Bersama</span>
+        </div>
+        <div class="gallery-cat-badge">👥 Bersama</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Buka Puasa Bersama</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="ekskul" data-lightbox="">
+        <div class="photo-placeholder" style="min-height:170px;">
+          <div class="ph-icon">🎨</div>
+          <span class="ph-tag">Ekskul</span>
+          <span>Workshop Seni</span>
+        </div>
+        <div class="gallery-cat-badge">⚽ Ekskul</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Workshop Seni Rupa</span></div>
+      </div>
+
+    </div>
+
+    <!-- Upload Tip -->
+    <div class="upload-tip reveal">
+      💡 <strong>Cara tambah foto:</strong> Ganti <code>data-lightbox=""</code> dengan URL foto, lalu tambahkan <code>&lt;img src="URL"&gt;</code> menggantikan div <code>.photo-placeholder</code>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer" style="margin-top:40px;">
+  <div class="footer-logo">X3 AL-QUDDUS</div>
+  <div class="footer-tagline">Yang Maha Suci — Bersama Kita Bersinar</div>
+  <div class="footer-links">
+    <a href="../index.html">Beranda</a>
+    <a href="gallery.html">Galeri</a>
+    <a href="struktur.html">Struktur</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="prestasi.html">Prestasi</a>
+  </div>
+  <div class="footer-copy">Dibuat dengan <span>❤️</span> · MAN 1 Kota · 2024/2025</div>
+</footer>
+
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.93);align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(12px);">
+  <span id="lightboxClose" style="position:absolute;top:20px;right:24px;font-size:32px;cursor:pointer;color:#fff;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,0.1);">✕</span>
+  <img id="lightboxImg" src="" alt="" style="max-width:90vw;max-height:90vh;border-radius:16px;object-fit:contain;"/>
+</div>
+<style>#lightbox.active{display:flex!important;}</style>
+
+<script src="../js/main.js"></script>
+<script>
+// Gallery category filter
+document.querySelectorAll('.gfb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gfb').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+    });
+  });
+});
+// Re-observe
+document.querySelectorAll('.reveal').forEach(el=>{
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.05});
+  io.observe(el);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>X3 AL-QUDDUS — Prestasi</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    /* ── TROPHY HERO ── */
+    .trophy-hero {
+      text-align: center; padding: 40px 0 60px;
+      position:relative;
+    }
+    .trophy-big {
+      font-size: 80px;
+      display: block; margin-bottom: 20px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100%{transform:translateY(0) rotate(-5deg);}
+      50%{transform:translateY(-12px) rotate(5deg);}
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      justify-content:center; margin-bottom: 60px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 32px;
+      text-align: center; flex:1; min-width:130px; max-width:180px;
+      position:relative; overflow:hidden;
+      transition:all 0.35s;
+    }
+    .stat-card:hover { transform:translateY(-6px) scale(1.03); box-shadow:var(--shadow-hover); }
+    .stat-card::before {
+      content:''; position:absolute; inset:0; opacity:0; transition:opacity 0.3s;
+    }
+    .stat-card:hover::before { opacity:1; }
+    .sc-gold::before { background:linear-gradient(135deg,rgba(255,224,102,0.12),transparent); }
+    .sc-pink::before { background:linear-gradient(135deg,rgba(255,110,180,0.12),transparent); }
+    .sc-sky::before  { background:linear-gradient(135deg,rgba(94,200,255,0.12),transparent); }
+    .sc-mint::before { background:linear-gradient(135deg,rgba(94,255,160,0.12),transparent); }
+    .stat-emoji { font-size:36px; margin-bottom:10px; display:block; }
+    .stat-n {
+      font-family:'Fredoka One',cursive;
+      font-size:42px; line-height:1;
+    }
+    .sc-gold .stat-n { background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .sc-pink .stat-n { background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .sc-sky .stat-n  { background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .sc-mint .stat-n { color:var(--mint); }
+    .stat-l { font-size:12px; color:var(--text2); font-weight:700; margin-top:4px; letter-spacing:0.08em; }
+
+    /* ── PRESTASI LIST ── */
+    .prestasi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+      gap: 16px;
+    }
+    .prestasi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex; gap: 16px; align-items: flex-start;
+      position:relative; overflow:hidden;
+      transition: all 0.35s cubic-bezier(.23,1,.32,1);
+    }
+    .prestasi-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+    .prestasi-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    }
+    .medal-gold::before   { background:var(--grad3); }
+    .medal-silver::before { background:linear-gradient(135deg,#b8c0c8,#9aa0a8); }
+    .medal-bronze::before { background:linear-gradient(135deg,#cd7f32,#a0522d); }
+    .medal-special::before{ background:var(--grad1); }
+
+    .medal-icon {
+      font-size: 40px; flex-shrink:0;
+      width:56px; height:56px;
+      display:flex; align-items:center; justify-content:center;
+      border-radius:14px;
+    }
+    .medal-gold .medal-icon   { background:rgba(255,224,102,0.15); }
+    .medal-silver .medal-icon { background:rgba(184,192,200,0.15); }
+    .medal-bronze .medal-icon { background:rgba(205,127,50,0.15); }
+    .medal-special .medal-icon{ background:rgba(255,110,180,0.15); }
+
+    .pc-info { flex:1; }
+    .pc-title { font-size:15px; font-weight:700; margin-bottom:4px; line-height:1.3; }
+    .pc-event { font-size:12px; color:var(--text2); margin-bottom:8px; }
+    .pc-tags  { display:flex; flex-wrap:wrap; gap:6px; }
+    .pc-tag {
+      font-size:10px; font-weight:700; padding:2px 8px;
+      border-radius:8px;
+    }
+    .tag-who  { background:rgba(94,200,255,0.15); color:var(--sky); }
+    .tag-when { background:rgba(255,171,94,0.15);  color:var(--orange); }
+    .tag-rank { }
+    .rank-gold   { background:rgba(255,224,102,0.2); color:#c9900a; }
+    .rank-silver { background:rgba(184,192,200,0.2); color:#9aa0a8; }
+    .rank-bronze { background:rgba(205,127,50,0.2);  color:#cd7f32; }
+    .rank-spec   { background:rgba(255,110,180,0.2); color:var(--pink); }
+
+    /* ── MOTIVASI ── */
+    .moti-section { margin-top: 60px; }
+    .moti-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+      gap: 14px;
+    }
+    .moti-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align:center;
+      transition:all 0.3s;
+    }
+    .moti-card:hover { transform:translateY(-4px) rotate(0.5deg); box-shadow:var(--shadow); }
+    .moti-quote {
+      font-family:'Dancing Script',cursive;
+      font-size:18px; line-height:1.5;
+      margin-bottom:10px;
+    }
+    .moti-by { font-size:11px; color:var(--text2); font-weight:700; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">X3 AL-QUDDUS</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">🏠 Beranda</a></li>
+    <li><a href="gallery.html">📸 Galeri</a></li>
+    <li><a href="struktur.html">👥 Struktur</a></li>
+    <li><a href="agenda.html">📅 Agenda</a></li>
+    <li><a href="prestasi.html">🏆 Prestasi</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">☀️</button>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+<div class="section-block">
+
+  <div class="page-header reveal">
+    <div class="section-tag tag-yellow">🏆 Kebanggaan Kelas</div>
+    <h1 style="background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+      Prestasi Kelas
+    </h1>
+    <p>Pencapaian luar biasa kelas X3 AL-QUDDUS yang membanggakan</p>
+  </div>
+
+  <!-- Trophy hero -->
+  <div class="trophy-hero reveal">
+    <span class="trophy-big">🏆</span>
+    <p style="font-family:'Dancing Script',cursive;font-size:24px;color:var(--text2);">
+      "Setiap prestasi dimulai dari tekad untuk mencoba" ✨
+    </p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row reveal">
+    <div class="stat-card sc-gold">
+      <span class="stat-emoji">🥇</span>
+      <div class="stat-n">5</div>
+      <div class="stat-l">Juara 1</div>
+    </div>
+    <div class="stat-card sc-pink">
+      <span class="stat-emoji">🥈</span>
+      <div class="stat-n">4</div>
+      <div class="stat-l">Juara 2</div>
+    </div>
+    <div class="stat-card sc-sky">
+      <span class="stat-emoji">🥉</span>
+      <div class="stat-n">3</div>
+      <div class="stat-l">Juara 3</div>
+    </div>
+    <div class="stat-card sc-mint">
+      <span class="stat-emoji">⭐</span>
+      <div class="stat-n">12</div>
+      <div class="stat-l">Total</div>
+    </div>
+  </div>
+
+  <!-- Prestasi list -->
+  <div class="section-tag tag-yellow reveal">🥇 Daftar Prestasi</div>
+  <h2 class="section-title reveal">Pencapaian Kita</h2>
+
+  <div class="prestasi-grid">
+
+    <div class="prestasi-card medal-gold reveal">
+      <div class="medal-icon">🥇</div>
+      <div class="pc-info">
+        <div class="pc-title">Juara 1 Olimpiade Matematika</div>
+        <div class="pc-event">Tingkat Kota · MAN 1 Kota Cup 2024</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-who">Ahmad Fauzi</span>
+          <span class="pc-tag tag-when">Oktober 2024</span>
+          <span class="pc-tag pc-tag tag-rank rank-gold">🥇 Juara 1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prestasi-card medal-gold reveal">
+      <div class="medal-icon">🎤</div>
+      <div class="pc-info">
+        <div class="pc-title">Juara 1 Lomba Pidato Bahasa Arab</div>
+        <div class="pc-event">Tingkat Kabupaten · MAPSI 2024</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-who">Fatimah Az-Zahra</span>
+          <span class="pc-tag tag-when">Nov 2024</span>
+          <span class="pc-tag tag-rank rank-gold">🥇 Juara 1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prestasi-card medal-gold reveal">
+      <div class="medal-icon">⚽</div>
+      <div class="pc-info">
+        <div class="pc-title">Juara 1 Futsal Antar Kelas</div>
+        <div class="pc-event">Pensi MAN 1 Kota 2024</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-who">Tim X3</span>
+          <span class="pc-tag tag-when">Des 2024</span>
+          <span class="pc-tag tag-rank rank-gold">🥇 Juara 1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prestasi-card medal-silver reveal">
+      <div class="medal-icon">📝</div>
+      <div class="pc-info">
+        <div class="pc-title">Juara 2 Lomba Cerpen</div>
+        <div class="pc-event">FLS2N Tingkat Kota 2024</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-who">Siti Nur Aisyah</span>
+          <span class="pc-tag tag-when">Sept 2024</span>
+          <span class="pc-tag tag-rank rank-silver">🥈 Juara 2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prestasi-card medal-silver reveal">
+      <div class="medal-icon">🔬</div>
+      <div class="pc-info">
+        <div class="pc-title">Juara 2 Olimpiade IPA</div>
+        <div class="pc-event">Tingkat Kecamatan 2024</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-who">Ibrahim Siddiq</span>
+          <span class="pc-tag tag-when">Agt 2024</span>
+          <span class="pc-tag tag-rank rank-silver">🥈 Juara 2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prestasi-card medal-bronze reveal">
+      <div class="medal-icon">🎨</div>
+      <div class="pc-info">
+        <div class="pc-title">Juara 3 Desain Poster Digital</div>
+        <div class="pc-event">Lomba Kreativitas Siswa 2024</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-who">Khadijah Putri</span>
+          <span class="pc-tag tag-when">Okt 2024</span>
+          <span class="pc-tag tag-rank rank-bronze">🥉 Juara 3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prestasi-card medal-special reveal">
+      <div class="medal-icon">⭐</div>
+      <div class="pc-info">
+        <div class="pc-title">Kelas Terfavorit Guru</div>
+        <div class="pc-event">Penilaian Internal Semester Ganjil 2024</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-who">Seluruh Kelas X3</span>
+          <span class="pc-tag tag-when">Des 2024</span>
+          <span class="pc-tag tag-rank rank-spec">✨ Spesial</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prestasi-card medal-gold reveal">
+      <div class="medal-icon">📖</div>
+      <div class="pc-info">
+        <div class="pc-title">Juara 1 Cerdas Cermat PAI</div>
+        <div class="pc-event">Kompetisi Keagamaan Tingkat Kota</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-who">Tim 3 Orang</span>
+          <span class="pc-tag tag-when">Jan 2025</span>
+          <span class="pc-tag tag-rank rank-gold">🥇 Juara 1</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ MOTIVASI ═══ -->
+  <div class="moti-section">
+    <div class="section-tag tag-lav reveal">💬 Kata-Kata Semangat</div>
+    <h2 class="section-title reveal">Motivasi dari Kami</h2>
+
+    <div class="moti-cards">
+      <div class="moti-card reveal" style="border-top:3px solid var(--pink);">
+        <div class="moti-quote" style="color:var(--pink);">"Belajarlah seolah kamu akan hidup selamanya."</div>
+        <div class="moti-by">— Mahatma Gandhi</div>
+      </div>
+      <div class="moti-card reveal" style="border-top:3px solid var(--sky);">
+        <div class="moti-quote" style="color:var(--sky);">"Tuntutlah ilmu dari buaian sampai liang lahat."</div>
+        <div class="moti-by">— Hadits</div>
+      </div>
+      <div class="moti-card reveal" style="border-top:3px solid var(--mint);">
+        <div class="moti-quote" style="color:var(--mint);">"Setelah kesulitan pasti ada kemudahan."</div>
+        <div class="moti-by">— QS. Al-Insyirah: 5</div>
+      </div>
+      <div class="moti-card reveal" style="border-top:3px solid var(--yellow);">
+        <div class="moti-quote" style="color:var(--yellow);">"Mimpimu adalah kompasmu, usahamu adalah jalanmu."</div>
+        <div class="moti-by">— X3 AL-QUDDUS 💛</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer class="site-footer" style="margin-top:40px;">
+  <div class="footer-logo">X3 AL-QUDDUS</div>
+  <div class="footer-tagline">Yang Maha Suci — Bersama Kita Bersinar</div>
+  <div class="footer-links">
+    <a href="../index.html">Beranda</a><a href="gallery.html">Galeri</a>
+    <a href="struktur.html">Struktur</a><a href="agenda.html">Agenda</a>
+    <a href="prestasi.html">Prestasi</a>
+  </div>
+  <div class="footer-copy">Dibuat dengan <span>❤️</span> · MAN 1 Kota · 2024/2025</div>
+</footer>
+
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;"><span id="lightboxClose" style="position:absolute;top:20px;right:24px;font-size:32px;cursor:pointer;color:#fff;">✕</span><img id="lightboxImg" src="" alt="" style="max-width:90vw;max-height:90vh;border-radius:16px;"/></div>
+<style>#lightbox.active{display:flex!important;}</style>
+<script src="../js/main.js"></script>
+<script>
+document.querySelectorAll('.reveal').forEach(el=>{
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),parseInt(e.target.dataset.delay)||0);});},{threshold:0.06});
+  io.observe(el);
+});
+</script>
+</body>
+</html>
